@@ -8,6 +8,11 @@
     Title="LearnWebAPI">
 
     <ShellContent
+        Title="פרטי משימה"
+        ContentTemplate="{DataTemplate views:TodoDetailsPage}"
+        Route="TodoDetailsPage" />
+
+    <ShellContent
         Title="מוצרים"
         ContentTemplate="{DataTemplate views:ProductPage}"
         Route="ProductPage" />

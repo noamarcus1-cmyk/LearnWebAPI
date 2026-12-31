@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:LearnWebAPI.ViewModels"
+             x:Class="LearnWebAPI.Views.TodoDetailsPage"
+             x:DataType="vm:TodoDetailsPageViewModel"
+             Title="פרטי משימה"
+             FlowDirection="RightToLeft">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label Text="חיפוש משימה (Todo) לפי מזהה"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Entry Placeholder="הזן מספר מזהה (למשל: 1)"
+               Keyboard="Numeric"
+               Text="{Binding TodoIdText}" />
+
+        <Button Text="הצג נתונים"
+                Command="{Binding LoadTodoCommand}" />
+
+        <ActivityIndicator IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           HorizontalOptions="Center" />
+
+        <!-- הודעת שגיאה -->
+        <Label Text="{Binding ErrorMessage}"
+               TextColor="Red"
+               FontSize="16"
+               HorizontalOptions="Center" />
+
+        <!-- תצוגת התוצאה -->
+        <Border Stroke="Gray"
+                StrokeThickness="1"
+                Padding="15"
+                IsVisible="{Binding HasResult}">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="{Binding SelectedTodo.Id, StringFormat='מזהה משימה: {0}'}" FontSize="16" />
+                <Label Text="{Binding SelectedTodo.UserId, StringFormat='מזהה משתמש: {0}'}" FontSize="16" />
+                <Label Text="{Binding SelectedTodo.Title, StringFormat='כותרת: {0}'}" FontSize="16" FontAttributes="Bold" />
+                <Label Text="{Binding SelectedTodo.Completed, StringFormat='הושלמה? {0}'}" FontSize="16" />
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentPage>

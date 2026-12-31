@@ -1,0 +1,18 @@
+﻿using System.Text.Json.Serialization;
+
+namespace LearnWebAPI.Models;
+
+public class Todo
+{
+    [JsonPropertyName("userId")]
+    public int UserId { get; set; }
+
+    [JsonPropertyName("id")]
+    public int Id { get; set; }
+
+    [JsonPropertyName("title")]
+    public string Title { get; set; } = string.Empty;
+
+    [JsonPropertyName("completed")]
+    public bool Completed { get; set; }
+}

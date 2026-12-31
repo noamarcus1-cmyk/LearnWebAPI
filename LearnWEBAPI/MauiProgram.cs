@@ -1,3 +1,4 @@
+using LearnWebAPI.Services;
 using LearnWebAPI.ViewModels;
 using LearnWebAPI.Views;
 using Microsoft.Extensions.Logging;
@@ -20,6 +21,7 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             })
+            .RegisterServices()
             .RegisterViewModels()
             .RegisterViews();
 
@@ -34,15 +36,23 @@ public static class MauiProgram
         return builder.Build();
     }
 
+    private static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
+    {
+        builder.Services.AddSingleton<TodoApiService>();
+        return builder;
+    }
+
     private static MauiAppBuilder RegisterViewModels(this MauiAppBuilder builder)
     {
         builder.Services.AddTransient<ProductViewModel>();
+        builder.Services.AddTransient<TodoDetailsPageViewModel>();
         return builder;
     }
 
     private static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
     {
         builder.Services.AddTransient<ProductPage>();
+        builder.Services.AddTransient<TodoDetailsPage>();
         return builder;
     }
 }
